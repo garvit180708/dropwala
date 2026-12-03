@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>dropwala — Your parcel arrives when YOU are home</title>
+  <meta
+    name="description"
+    content="Dropwala gives Indian residential societies a secure parcel-receiving service. Never miss a delivery or disturb the guard—pick your 30-minute evening slot when you're actually home."
+  />
+  <meta
+    name="keywords"
+    content="Dropwala, residential society parcel delivery, gated community parcel locker, India parcel receiving service, RWA delivery management, evening slot delivery"
+  />
+  <meta name="author" content="Dropwala" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://dropwala.in/" />
+
+  <!-- Open Graph / Instagram & WhatsApp Share Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dropwala.in/" />
+  <meta property="og:site_name" content="dropwala" />
+  <meta property="og:title" content="dropwala — Your parcel arrives when YOU are home" />
+  <meta
+    property="og:description"
+    content="Parcels, on your time. Secure parcel receiving for Indian residential societies—pick your evening delivery slot when you're home."
+  />
+  <!-- Replace with your deployed 1200x630 social preview image URL -->
+  <meta property="og:image" content="https://dropwala.in/og-preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="dropwala — Your parcel arrives when YOU are home" />
+  <meta
+    name="twitter:description"
+    content="Stop missing parcels during office hours. Dropwala receives them safely at your society and delivers in your chosen time slot."
+  />
+  <meta name="twitter:image" content="https://dropwala.in/og-preview.png" />
+
+  <!-- Favicon (matches the Dropwala squircle app icon) -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+
+  <!-- Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            orange: {
+              300: '#FDC96B',
+              400: '#F9B646',
+              500: '#F7A61C',
+              600: '#DD8B0A',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-zinc-950 text-zinc-200 selection:bg-orange-500 selection:text-zinc-950">
+  <!-- Skip Link for Accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-orange-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-zinc-950"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
+      <a href="#" class="inline-flex items-center gap-2.5" aria-label="Dropwala home">
+        <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path
+            d="M24 4C24 4 40 20 40 29.5C40 38.6 32.8 45 24 45C15.2 45 8 38.6 8 29.5C8 20 24 4 24 4Z"
+            fill="#F7A61C"
+          />
+          <rect x="16" y="23.5" width="16" height="14" rx="2.8" stroke="#09090B" stroke-width="2.4" />
+          <line x1="16" y1="28.8" x2="32" y2="28.8" stroke="#09090B" stroke-width="2.2" />
+          <line x1="24" y1="23.5" x2="24" y2="28.8" stroke="#09090B" stroke-width="2.2" />
+        </svg>
+        <span class="text-2xl font-extrabold tracking-tight leading-none">
+          <span class="text-white">drop</span><span class="text-orange-500">wala</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-7 text-sm font-medium text-zinc-300 md:flex" aria-label="Primary navigation">
+        <a href="#problem" class="transition-colors hover:text-white">Why Dropwala</a>
+        <a href="#how-it-works" class="transition-colors hover:text-white">How it works</a>
+        <a href="#societies" class="transition-colors hover:text-white">For Societies</a>
+        <a href="#faq" class="transition-colors hover:text-white">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="#waitlist"
+          class="hidden rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-orange-400 sm:inline-flex"
+        >
+          Join waitlist
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-2 text-zinc-300 hover:text-white md:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <nav
+      id="mobile-menu"
+      class="hidden border-t border-zinc-800/80 bg-zinc-950 px-5 py-4 md:hidden"
+      aria-label="Mobile navigation"
+    >
+      <div class="flex flex-col gap-3 text-sm font-medium text-zinc-300">
+        <a href="#problem" class="mobile-nav-link rounded-lg px-2 py-2 hover:bg-zinc-900 hover:text-white">Why Dropwala</a>
+        <a href="#how-it-works" class="mobile-nav-link rounded-lg px-2 py-2 hover:bg-zinc-900 hover:text-white">How it works</a>
+        <a href="#societies" class="mobile-nav-link rounded-lg px-2 py-2 hover:bg-zinc-900 hover:text-white">For Societies</a>
+        <a href="#residents" class="mobile-nav-link rounded-lg px-2 py-2 hover:bg-zinc-900 hover:text-white">For Residents</a>
+        <a href="#faq" class="mobile-nav-link rounded-lg px-2 py-2 hover:bg-zinc-900 hover:text-white">FAQ</a>
+        <a
+          href="#waitlist"
+          class="mobile-nav-link mt-1 rounded-xl bg-orange-500 px-4 py-2.5 text-center font-bold text-zinc-950"
+        >
+          Join the waitlist
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-glow relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="reveal lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-orange-300">
+            <span class="h-2 w-2 rounded-full bg-orange-400" aria-hidden="true"></span>
+            Parcels, on your time · Built for Indian societies
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+            Your parcel arrives when <span class="text-orange-500">YOU</span> are home.
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            No more missing Amazon or Myntra orders while you're stuck in office or traffic.
+            Dropwala receives your parcels securely inside your society and brings them to your
+            door in the evening slot you pick.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="#waitlist"
+              id="cta-society-btn"
+              class="inline-flex items-center justify-center rounded-2xl bg-orange-500 px-6 py-3.5 text-center text-sm font-bold text-zinc-950 shadow-lg shadow-orange-500/20 transition hover:bg-orange-400 sm:text-base"
+            >
+              Get your society on board
+            </a>
+            <a
+              href="#waitlist"
+              id="cta-waitlist-btn"
+              class="inline-flex items-center justify-center rounded-2xl border border-zinc-700 bg-zinc-900/80 px-6 py-3.5 text-center text-sm font-semibold text-white transition hover:border-zinc-500 hover:bg-zinc-800 sm:text-base"
+            >
+              Join the waitlist
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs text-zinc-400 sm:text-sm">
+            Works with Amazon, Flipkart, Myntra, Nykaa, Blue Dart &amp; every courier you already use.
+          </p>
+        </div>
+
+        <!-- Right Phone Mockup -->
+        <div class="reveal flex justify-center lg:col-span-5 lg:justify-end">
+          <div
+            class="phone-frame w-full max-w-[330px] rounded-[2.4rem] border border-zinc-800 bg-zinc-900 p-3.5"
+            aria-label="Dropwala mobile app preview showing delivery time slot selection"
+          >
+            <!-- Phone Screen -->
+            <div class="rounded-[1.9rem] bg-zinc-950 p-5">
+              <!-- Top Notch & Status -->
+              <div class="mb-4 flex items-center justify-between text-[11px] font-medium text-zinc-400">
+                <span>9:41</span>
+                <span class="h-4 w-20 rounded-full bg-zinc-900 ring-1 ring-zinc-800"></span>
+                <span>5G</span>
+              </div>
+
+              <!-- Mini App Brand Header -->
+              <div class="mb-4 flex items-center justify-between">
+                <div class="inline-flex items-center gap-1.5">
+                  <svg class="h-5 w-5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path
+                      d="M24 4C24 4 40 20 40 29.5C40 38.6 32.8 45 24 45C15.2 45 8 38.6 8 29.5C8 20 24 4 24 4Z"
+                      fill="#F7A61C"
+                    />
+                    <rect x="16" y="23.5" width="16" height="14" rx="2.8" stroke="#09090B" stroke-width="2.6" />
+                    <line x1="16" y1="28.8" x2="32" y2="28.8" stroke="#09090B" stroke-width="2.4" />
+                    <line x1="24" y1="23.5" x2="24" y2="28.8" stroke="#09090B" stroke-width="2.4" />
+                  </svg>
+                  <span class="text-sm font-extrabold tracking-tight">
+                    <span class="text-white">drop</span><span class="text-orange-500">wala</span>
+                  </span>
+                </div>
+                <span class="rounded-full bg-zinc-900 px-2.5 py-0.5 text-[10px] font-medium text-zinc-400 ring-1 ring-zinc-800">
+                  Tower B · 804
+                </span>
+              </div>
+
+              <!-- Parcel Received Card -->
+              <div class="mb-5 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-3.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-orange-400">
+                      Received at Dropwala Desk
+                    </p>
+                    <p class="mt-0.5 text-sm font-bold text-white">Amazon · 2 Parcels</p>
+                    <p class="mt-0.5 text-xs text-zinc-400">Logged safely at 2:14 PM</p>
+                  </div>
+                  <span class="rounded-lg bg-emerald-500/15 px-2 py-1 text-[10px] font-semibold text-emerald-300">
+                    Safe
+                  </span>
+                </div>
+              </div>
+
+              <!-- Slot Picker Heading -->
+              <div class="mb-3">
+                <h2 class="text-base font-bold text-white">Choose delivery time</h2>
+                <p class="text-xs text-zinc-400">Pick a 30-min slot for today's doorstep drop</p>
+              </div>
+
+              <!-- Time Slots -->
+              <div class="space-y-2.5" role="radiogroup" aria-label="Available delivery time slots">
+                <button
+                  type="button"
+                  data-slot="6–6:30 PM"
+                  class="slot-option flex w-full items-center justify-between rounded-xl border border-orange-500 bg-orange-500/15 px-3.5 py-3 text-left transition"
+                  aria-checked="true"
+                  role="radio"
+                >
+                  <div>
+                    <span class="block text-sm font-bold text-white">6–6:30 PM</span>
+                    <span class="block text-[11px] text-orange-300">Evening Slot · Available</span>
+                  </div>
+                  <span class="slot-dot flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-zinc-950">
+                    <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004l-3.4-3.45a1 1 0 1 1 1.424-1.404l2.69 2.73 6.49-6.53a1 1 0 0 1 1.41-.006Z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  data-slot="7–7:30 PM"
+                  class="slot-option flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3.5 py-3 text-left transition hover:border-zinc-700"
+                  aria-checked="false"
+                  role="radio"
+                >
+                  <div>
+                    <span class="block text-sm font-semibold text-zinc-200">7–7:30 PM</span>
+                    <span class="block text-[11px] text-zinc-400">Evening Slot · Available</span>
+                  </div>
+                  <span class="slot-dot h-5 w-5 rounded-full border border-zinc-700"></span>
+                </button>
+
+                <button
+                  type="button"
+                  data-slot="8–8:30 PM"
+                  class="slot-option flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3.5 py-3 text-left transition hover:border-zinc-700"
+                  aria-checked="false"
+                  role="radio"
+                >
+                  <div>
+                    <span class="block text-sm font-semibold text-zinc-200">8–8:30 PM</span>
+                    <span class="block text-[11px] text-zinc-400">Late Evening · Available</span>
+                  </div>
+                  <span class="slot-dot h-5 w-5 rounded-full border border-zinc-700"></span>
+                </button>
+
+                <button
+                  type="button"
+                  data-slot="9–9:30 PM"
+                  class="slot-option flex w-full items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/70 px-3.5 py-3 text-left transition hover:border-zinc-700"
+                  aria-checked="false"
+                  role="radio"
+                >
+                  <div>
+                    <span class="block text-sm font-semibold text-zinc-200">9–9:30 PM</span>
+                    <span class="block text-[11px] text-zinc-400">Night Slot · Available</span>
+                  </div>
+                  <span class="slot-dot h-5 w-5 rounded-full border border-zinc-700"></span>
+                </button>
+              </div>
+
+              <!-- Phone CTA -->
+              <button
+                type="button"
+                id="mockup-confirm-btn"
+                class="mt-4 w-full rounded-xl bg-orange-500 py-3 text-center text-xs font-bold text-zinc-950 transition hover:bg-orange-400"
+              >
+                Confirm 6–6:30 PM slot
+              </button>
+              <p id="mockup-feedback" class="mt-2 min-h-[16px] text-center text-[11px] text-emerald-400" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM SECTION -->
+    <section id="problem" class="border-t border-zinc-900 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">The daily headache</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Delivery partner calls while you're in office
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-zinc-400">
+            Online shopping is effortless. Actually receiving the box at home shouldn't feel like a
+            full-time job.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Pain Point 1 -->
+          <article class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/50 p-7">
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16.5 9.4 7.55 4.24" />
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+                <path d="M12 22.08V12" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Missed deliveries</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Your parcel arrives at 12:30 PM on a Tuesday. Nobody is home, so the order gets
+              rescheduled—or worse, cancelled and sent back.
+            </p>
+          </article>
+
+          <!-- Pain Point 2 -->
+          <article class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/50 p-7">
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Repeated calls in meetings</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Back-to-back calls from unknown numbers while you're in a client standup, followed by
+              frantic WhatsApp pings to neighbours or flatmates.
+            </p>
+          </article>
+
+          <!-- Pain Point 3 -->
+          <article class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/50 p-7 sm:col-span-2 lg:col-span-1">
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Parcels left with guards</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Boxes pile up in an open guard cabin with zero accountability. Packages get wet,
+              squashed, mixed up, or lead to awkward gate arguments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section id="how-it-works" class="border-t border-zinc-900 bg-zinc-950 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Simple 3-step flow</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            How Dropwala works
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-zinc-400">
+            No complicated address tricks. Shop normally and get your boxes when you're actually
+            free to open the door.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- Step 1 -->
+          <div class="reveal relative rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-7">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-extrabold text-zinc-950">
+              01
+            </span>
+            <h3 class="mt-6 text-xl font-bold text-white">Order as usual</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              Shop on Amazon, Flipkart, Myntra, Nykaa, or any website with your regular society flat
+              address. Nothing changes at checkout.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal relative rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-7">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-extrabold text-zinc-950">
+              02
+            </span>
+            <h3 class="mt-6 text-xl font-bold text-white">Parcel received securely at your society</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              When the courier arrives during the day, Dropwala's verified society desk scans,
+              logs, and stores your parcel in a locked, CCTV-covered zone—and sends you an instant alert.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal relative rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-7">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-sm font-extrabold text-zinc-950">
+              03
+            </span>
+            <h3 class="mt-6 text-xl font-bold text-white">You pick the slot</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              Tap a convenient 30-minute window—like <span class="font-semibold text-zinc-200">6–6:30 PM</span> or
+              <span class="font-semibold text-zinc-200">8–8:30 PM</span>—and we hand all your day's
+              parcels to you at your doorstep with an OTP check.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FOR SOCIETIES -->
+    <section id="societies" class="border-t border-zinc-900 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="reveal lg:col-span-7">
+            <p class="text-xs font-bold uppercase tracking-widest text-orange-400">For RWAs &amp; Managing Committees</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Cleaner gates, zero parcel drama for your society
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-zinc-400">
+              Every apartment gate ends up looking like a courier warehouse by 3 PM. Dropwala takes
+              the entire parcel load off your security team without adding work for the committee.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+                <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004l-3.4-3.45a1 1 0 1 1 1.424-1.404l2.69 2.73 6.49-6.53a1 1 0 0 1 1.41-.006Z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Fewer guard-gate disputes</h3>
+                  <p class="mt-1 text-sm text-zinc-400">
+                    Guards focus on visitor security instead of signing for 150 boxes or getting
+                    blamed when a parcel goes missing.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+                <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004l-3.4-3.45a1 1 0 1 1 1.424-1.404l2.69 2.73 6.49-6.53a1 1 0 0 1 1.41-.006Z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Secure, weather-proof storage</h3>
+                  <p class="mt-1 text-sm text-zinc-400">
+                    Every package is photo-logged at entry and kept inside a locked, camera-monitored
+                    rack—safe from monsoon rain and corridor clutter.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+                <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-400">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004l-3.4-3.45a1 1 0 1 1 1.424-1.404l2.69 2.73 6.49-6.53a1 1 0 0 1 1.41-.006Z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Happier residents &amp; calmer WhatsApp groups</h3>
+                  <p class="mt-1 text-sm text-zinc-400">
+                    Fewer "Has anyone seen my Myntra packet?" messages and fewer random couriers
+                    roaming your lift lobbies all day.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Who pays card -->
+          <aside class="reveal rounded-3xl border border-orange-500/30 bg-gradient-to-b from-zinc-900 to-zinc-950 p-7 sm:p-8 lg:col-span-5">
+            <span class="inline-block rounded-lg bg-orange-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-400">
+              Who pays?
+            </span>
+            <h3 class="mt-4 text-2xl font-extrabold text-white">
+              Zero setup cost for your society
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+              We don't charge your RWA lakhs in locker hardware or installation fees. Societies
+              choose whichever model fits best:
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4">
+                <p class="text-sm font-bold text-white">Option A: Pay-per-slot (₹0 to RWA)</p>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                  Society pays ₹0. Only residents who schedule a doorstep slot pay a tiny ₹15–₹19
+                  convenience fee (or pick it up free from the desk).
+                </p>
+              </div>
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4">
+                <p class="text-sm font-bold text-white">Option B: Society-wide perk (₹29/flat/mo)</p>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-400">
+                  Sponsored via monthly society maintenance so every flat gets unlimited evening
+                  doorstep slots at no extra charge per order.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="#waitlist"
+              class="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-orange-500 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-orange-400"
+            >
+              Nominate your society
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOR RESIDENTS -->
+    <section id="residents" class="border-t border-zinc-900 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6">
+        <div class="reveal text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">For residents</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Everyday perks that save your evening
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
+            Free to start, lighter on your wallet than a single failed re-delivery headache.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-6">
+            <p class="text-sm font-bold text-orange-400">₹0 Safe Holding</p>
+            <h3 class="mt-2 text-lg font-bold text-white">Free up to 48 hours</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Stuck on a work trip? Your parcels stay safely locked at the Dropwala desk for 48
+              hours at zero holding charge.
+            </p>
+          </div>
+
+          <div class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-6">
+            <p class="text-sm font-bold text-orange-400">1 Evening Drop</p>
+            <h3 class="mt-2 text-lg font-bold text-white">Bundle all boxes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              3 different orders from Amazon, Blinkit, and Nykaa? Get them all handed over together
+              in one single slot.
+            </p>
+          </div>
+
+          <div class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-6">
+            <p class="text-sm font-bold text-orange-400">Verified Handoff</p>
+            <h3 class="mt-2 text-lg font-bold text-white">OTP-locked safety</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Your box is only released against your flat's 4-digit OTP—never left outside a door
+              or handed to the wrong person.
+            </p>
+          </div>
+
+          <div class="reveal rounded-3xl border border-zinc-800/90 bg-zinc-900/40 p-6">
+            <p class="text-sm font-bold text-orange-400">Pocket-Friendly</p>
+            <h3 class="mt-2 text-lg font-bold text-white">Free or ₹15–₹19/drop</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Free if your society covers it, or less than a cutting chai + samosa per evening
+              doorstep delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ SECTION -->
+    <section id="faq" class="border-t border-zinc-900 py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-5 sm:px-6">
+        <div class="reveal text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Questions?</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <div class="reveal mt-12 space-y-3" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+            <button
+              type="button"
+              class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              aria-expanded="true"
+              aria-controls="faq-panel-1"
+            >
+              <span class="text-base font-bold text-white">1. How safe are my parcels with Dropwala?</span>
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-orange-400" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-1" class="faq-panel px-6 pb-5 text-sm leading-relaxed text-zinc-400">
+              Every parcel is scanned with a timestamped photo the moment it arrives, stored inside a
+              locked, CCTV-monitored rack managed by background-verified staff, and only handed over
+              to you with a 4-digit OTP confirmation.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+            <button
+              type="button"
+              class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              <span class="text-base font-bold text-white">2. Which couriers and apps are supported?</span>
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-orange-400" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-2" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-zinc-400">
+              All of them! Amazon, Flipkart, Myntra, Nykaa, Ajio, Meesho, Blue Dart, Delhivery,
+              DTDC, Xpressbees, India Post—if a courier delivers to your society gate, Dropwala can
+              receive it.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+            <button
+              type="button"
+              class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              <span class="text-base font-bold text-white">3. How much does Dropwala cost?</span>
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-orange-400" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-3" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-zinc-400">
+              Waitlist members get their first month of evening drops free. Afterwards, doorstep
+              slotted drops are either ₹0 for residents (under the ₹29/flat society plan) or a flat
+              ₹15–₹19 per scheduled delivery—with free self-pickup from the society desk anytime.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+            <button
+              type="button"
+              class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+            >
+              <span class="text-base font-bold text-white">4. What about Cash on Delivery (COD) orders?</span>
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-orange-400" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-4" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-zinc-400">
+              Prepaid orders are received automatically. For COD orders up to ₹2,000, you can
+              pre-approve the amount in the Dropwala chat/app via UPI—we pay the courier at the gate
+              with photo proof and collect from you when we deliver in your evening slot.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+            <button
+              type="button"
+              class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+            >
+              <span class="text-base font-bold text-white">5. How does my residential society join?</span>
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-orange-400" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-panel-5" class="faq-panel hidden px-6 pb-5 text-sm leading-relaxed text-zinc-400">
+              Just drop your society details in the waitlist form below—whether you're a resident,
+              MC/RWA member, or guard. Our local onboarding team reaches out within 48 hours to run
+              a zero-cost 14-day pilot with your society committee.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WAITLIST FORM -->
+    <section id="waitlist" class="border-t border-zinc-900 py-20 sm:py-28">
+      <div class="mx-auto max-w-2xl px-5 sm:px-6">
+        <div class="reveal rounded-3xl border border-zinc-800 bg-zinc-900/60 p-7 sm:p-10">
+          <div class="text-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Early access</p>
+            <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Bring Dropwala to your society
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Launching society-by-society across Bengaluru, Mumbai, Pune, and Delhi NCR. Join the
+              priority waitlist in 30 seconds.
+            </p>
+          </div>
+
+          <!-- Form -->
+          <form id="waitlist-form" class="mt-8 space-y-5" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <!-- Name -->
+              <div>
+                <label for="name" class="mb-2 block text-sm font-semibold text-zinc-200">
+                  Full name <span class="text-orange-400">*</span>
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="e.g. Aarav Sharma"
+                  required
+                  class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 transition focus:border-orange-500 focus:outline-none"
+                />
+                <p id="name-error" class="mt-1.5 hidden text-xs text-red-400"></p>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label for="phone" class="mb-2 block text-sm font-semibold text-zinc-200">
+                  WhatsApp / Phone <span class="text-orange-400">*</span>
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="e.g. 9876543210"
+                  required
+                  class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 transition focus:border-orange-500 focus:outline-none"
+                />
+                <p id="phone-error" class="mt-1.5 hidden text-xs text-red-400"></p>
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <!-- Society Name -->
+              <div>
+                <label for="society" class="mb-2 block text-sm font-semibold text-zinc-200">
+                  Society / Apartment name <span class="text-orange-400">*</span>
+                </label>
+                <input
+                  id="society"
+                  name="society"
+                  type="text"
+                  placeholder="e.g. Prestige Shantiniketan"
+                  required
+                  class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 transition focus:border-orange-500 focus:outline-none"
+                />
+                <p id="society-error" class="mt-1.5 hidden text-xs text-red-400"></p>
+              </div>
+
+              <!-- City -->
+              <div>
+                <label for="city" class="mb-2 block text-sm font-semibold text-zinc-200">
+                  City <span class="text-orange-400">*</span>
+                </label>
+                <input
+                  id="city"
+                  name="city"
+                  type="text"
+                  autocomplete="address-level2"
+                  placeholder="e.g. Bengaluru"
+                  required
+                  class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white placeholder-zinc-500 transition focus:border-orange-500 focus:outline-none"
+                />
+                <p id="city-error" class="mt-1.5 hidden text-xs text-red-400"></p>
+              </div>
+            </div>
+
+            <!-- Role -->
+            <div>
+              <label for="role" class="mb-2 block text-sm font-semibold text-zinc-200">
+                Your role <span class="text-orange-400">*</span>
+              </label>
+              <select
+                id="role"
+                name="role"
+                required
+                class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white transition focus:border-orange-500 focus:outline-none"
+              >
+                <option value="">Select your role...</option>
+                <option value="resident">Resident</option>
+                <option value="society-committee">Society Committee (RWA / MC)</option>
+                <option value="guard">Guard / Security Supervisor</option>
+              </select>
+              <p id="role-error" class="mt-1.5 hidden text-xs text-red-400"></p>
+            </div>
+
+            <p id="form-error-banner" class="hidden rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300" role="alert"></p>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full rounded-2xl bg-orange-500 px-6 py-4 text-sm font-extrabold text-zinc-950 shadow-lg shadow-orange-500/20 transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+            >
+              Join the waitlist
+            </button>
+
+            <p class="text-center text-xs text-zinc-500">
+              No spam, ever. We'll only ping you when Dropwala opens in your society.
+            </p>
+          </form>
+
+          <!-- Success State -->
+          <div id="waitlist-success" class="mt-8 hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center" aria-live="polite">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42-.004l-3.4-3.45a1 1 0 1 1 1.424-1.404l2.69 2.73 6.49-6.53a1 1 0 0 1 1.41-.006Z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 id="success-heading" class="mt-4 text-xl font-bold text-white">You're on the Dropwala waitlist!</h3>
+            <p id="success-message" class="mt-2 text-sm leading-relaxed text-zinc-300">
+              Thank you! We've noted your society and will reach out on WhatsApp when onboarding opens in your area.
+            </p>
+            <button
+              type="button"
+              id="reset-form-btn"
+              class="mt-5 inline-flex items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-800"
+            >
+              Add another society or flat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="border-t border-zinc-900 bg-zinc-950 py-12">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <a href="#" class="inline-flex items-center gap-2.5" aria-label="Dropwala home">
+          <svg class="h-8 w-8 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path
+              d="M24 4C24 4 40 20 40 29.5C40 38.6 32.8 45 24 45C15.2 45 8 38.6 8 29.5C8 20 24 4 24 4Z"
+              fill="#F7A61C"
+            />
+            <rect x="16" y="23.5" width="16" height="14" rx="2.8" stroke="#09090B" stroke-width="2.4" />
+            <line x1="16" y1="28.8" x2="32" y2="28.8" stroke="#09090B" stroke-width="2.2" />
+            <line x1="24" y1="23.5" x2="24" y2="28.8" stroke="#09090B" stroke-width="2.2" />
+          </svg>
+          <span class="text-xl font-extrabold tracking-tight leading-none">
+            <span class="text-white">drop</span><span class="text-orange-500">wala</span>
+          </span>
+        </a>
+        <p class="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+          Parcels, on your time
+        </p>
+        <p class="mt-1.5 text-xs text-zinc-500">Made in India for residential societies.</p>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm text-zinc-300 sm:items-end">
+        <div class="flex flex-wrap items-center gap-5">
+          <a
+            href="https://instagram.com/dropwala.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-medium text-zinc-300 transition hover:text-orange-400"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            @dropwala.in
+          </a>
+          <a
+            href="mailto:hello@dropwala.in"
+            class="font-medium text-zinc-300 transition hover:text-orange-400"
+          >
+            hello@dropwala.in
+          </a>
+        </div>
+        <p class="text-xs text-zinc-500">&copy; <span id="year">2026</span> dropwala. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

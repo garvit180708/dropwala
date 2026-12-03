@@ -1,0 +1,73 @@
+/* Base & smooth scroll */
+html {
+  scroll-behavior: smooth;
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #09090b;
+  color: #e4e4e7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle hero background glow matching the Dropwala amber-orange accent */
+.hero-glow {
+  background: radial-gradient(
+    600px circle at 75% 25%,
+    rgba(247, 166, 28, 0.14),
+    rgba(247, 166, 28, 0.03) 45%,
+    transparent 70%
+  );
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Custom accessible focus outline */
+:focus-visible {
+  outline: 2px solid #f7a61c;
+  outline-offset: 3px;
+}
+
+/* Phone mockup subtle border sheen */
+.phone-frame {
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 80px -20px rgba(247, 166, 28, 0.22);
+}
+
+/* FAQ accordion smooth icon transition */
+.faq-icon {
+  transition: transform 0.25s ease;
+}
+
+.faq-btn[aria-expanded='true'] .faq-icon {
+  transform: rotate(45deg);
+}

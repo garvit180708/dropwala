@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- App icon matching the dark-mode squircle variant from the Dropwala brand sheet -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#F7A61C"/>
+  <!-- Teardrop -->
+  <path
+    d="M32 10C32 10 49 27.5 49 37.5C49 46.6 41.4 54 32 54C22.6 54 15 46.6 15 37.5C15 27.5 32 10 32 10Z"
+    fill="#09090B"
+  />
+  <!-- Parcel box inside teardrop -->
+  <rect x="23.5" y="31" width="17" height="14.5" rx="3" stroke="#F7A61C" stroke-width="2.6"/>
+  <line x1="23.5" y1="36.5" x2="40.5" y2="36.5" stroke="#F7A61C" stroke-width="2.4"/>
+  <line x1="32" y1="31" x2="32" y2="36.5" stroke="#F7A61C" stroke-width="2.4"/>
+</svg>
