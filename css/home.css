@@ -250,6 +250,14 @@
 .plan { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--night-line); }
 .plan h4 { margin: 0; font-size: 18px; font-weight: 600; }
 .plan p { margin-top: 4px; color: var(--night-soft); font-size: 16px; }
+.calculator { display: grid; gap: 20px; margin-top: 24px; }
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+.slider output { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--amber); cursor: pointer; }
+.plan .plan-cost { color: var(--night-text); font-size: 29px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-cost span { color: var(--night-soft); font-size: 16px; font-weight: 400; }
+.plan b { color: var(--night-text); font-weight: 500; }
+.pricing .verdict { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--night-line); color: var(--amber); font-weight: 500; }
 .pricing .button { width: 100%; margin-top: 28px; }
 
 /* Residents */

@@ -220,14 +220,29 @@
         <aside class="pricing" aria-labelledby="pricing-title">
           <h3 id="pricing-title">Zero setup cost for your society</h3>
           <p>No locker hardware or installation fees. Choose whichever model fits best.</p>
+          <form class="calculator" id="calculator">
+            <div class="slider">
+              <label for="flats">Flats in your society</label>
+              <output id="flats-value" for="flats">240</output>
+              <input id="flats" type="range" min="50" max="1000" step="10" value="240" />
+            </div>
+            <div class="slider">
+              <label for="drops">Evening drops per flat, each month</label>
+              <output id="drops-value" for="drops">4</output>
+              <input id="drops" type="range" min="1" max="12" value="4" />
+            </div>
+          </form>
           <div class="plan">
             <h4>Pay per slot</h4>
-            <p>The society pays ₹0. Residents who schedule a doorstep slot pay ₹15–₹19, or pick up free from the desk.</p>
+            <p class="plan-cost" id="slot-cost">₹60–₹76 <span>per flat a month</span></p>
+            <p>The society pays ₹0. Residents pay ₹15–₹19 for each doorstep slot, or pick up free from the desk.</p>
           </div>
           <div class="plan">
-            <h4>Society plan, ₹29 per flat a month</h4>
-            <p>Paid through maintenance. Every flat gets unlimited evening drops at no extra charge.</p>
+            <h4>Society plan</h4>
+            <p class="plan-cost">₹29 <span>per flat a month</span></p>
+            <p>Unlimited evening drops, paid through maintenance. Total for your society: <b id="plan-total">₹6,960 a month</b>.</p>
           </div>
+          <p class="verdict" id="verdict" aria-live="polite">At 4 drops a month, the society plan saves each flat ₹31–₹47.</p>
           <a class="button" href="#waitlist" data-role="society-committee">Nominate your society</a>
         </aside>
       </div>
@@ -377,6 +392,7 @@
   <script src="js/site.js" defer></script>
   <script src="js/scene.js" defer></script>
   <script src="js/hero.js" defer></script>
+  <script src="js/calculator.js" defer></script>
   <script src="js/waitlist.js" defer></script>
 </body>
 </html>
