@@ -226,6 +226,8 @@
 .steps h3 { margin-top: 4px; font-size: 25px; }
 .steps p:last-child { margin-top: 12px; color: var(--day-soft); }
 
+.steps-link { margin-top: 48px; }
+
 /* Societies */
 .societies-grid {
   display: grid;

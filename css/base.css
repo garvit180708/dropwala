@@ -250,7 +250,9 @@ svg { display: block; }
 
 @media (max-width: 860px) {
   .section { padding-block: 72px; }
+}
 
+@media (max-width: 1040px) {
   /* Without JavaScript the links simply wrap; with it they become a menu */
   .js .menu-button { display: block; }
 

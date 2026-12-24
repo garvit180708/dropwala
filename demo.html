@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resident app demo | dropwala</title>
+  <meta name="description" content="Try the Dropwala resident app: see parcels at the desk, book an evening drop and collect it with an OTP." />
+  <meta name="theme-color" content="#0e1626" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/demo.css" />
+
+  <!-- Lets CSS know JavaScript is available -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- The logo is drawn once here and reused with <use href="#logo-mark"> -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4s16 16 16 25.500C40 38.6 32.8 45 24 45S8 38.6 8 29.500C8 20 24 4 24 4Z" fill="#F7A61C" />
+      <path d="M16 28.800h16M24 23.500v5.3" stroke="#0E1626" stroke-width="2.2" />
+      <rect x="16" y="23.5" width="16" height="14" rx="2.8" stroke="#0E1626" stroke-width="2.4" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Dropwala home">
+        <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+        <span>drop<b>wala</b></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="demo.html" aria-current="page">App demo</a>
+        <a class="button button--small" href="index.html#waitlist">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app">
+    <div class="container">
+      <div class="app-head">
+        <div>
+          <h1>Parcels for flat 804</h1>
+          <p>This is a working demo with sample parcels. Everything stays in your browser.</p>
+        </div>
+        <div class="app-tools">
+          <button class="button button--small" id="add-parcel" type="button">Simulate a courier</button>
+          <button class="button button--small button--quiet" id="reset-demo" type="button">Reset</button>
+        </div>
+      </div>
+      <p class="app-message" id="message" role="status"></p>
+
+      <div class="app-grid">
+        <!-- Step 1: choose parcels and a slot -->
+        <form id="booking-form">
+          <section class="panel" aria-labelledby="desk-title">
+            <h2 id="desk-title">At the desk <span id="desk-count"></span></h2>
+            <ul class="parcel-list" id="desk-list"></ul>
+          </section>
+          <fieldset class="panel" id="booking" hidden>
+            <legend class="visually-hidden">Book an evening drop</legend>
+            <h2>When will you be home?</h2>
+            <div class="slot-grid" id="slots"></div>
+            <button class="button" id="book-button" type="submit">Book drop</button>
+          </fieldset>
+        </form>
+
+        <div>
+          <!-- Step 2: collect with the OTP -->
+          <section class="panel panel--night" aria-labelledby="drops-title">
+            <h2 id="drops-title">Booked drops</h2>
+            <div id="drop-list"></div>
+          </section>
+
+          <!-- Step 3: history -->
+          <section class="panel" aria-labelledby="history-title">
+            <h2 id="history-title">Delivered</h2>
+            <ul class="parcel-list" id="history-list"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="index.html" aria-label="Dropwala home">
+          <svg aria-hidden="true"><use href="#logo-mark" /></svg>
+          <span>drop<b>wala</b></span>
+        </a>
+        <p>Parcels, on your time. Made in India for residential societies.</p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="https://instagram.com/dropwala.in" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:hello@dropwala.in">hello@dropwala.in</a>
+        </div>
+        <p>&copy; <span id="year">2026</span> dropwala</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+  <script src="js/demo.js" defer></script>
+</body>
+</html>
