@@ -46,6 +46,55 @@
 
 .stage { display: flex; align-items: flex-end; }
 
+/* Evening scene. The hero's data-hour attribute (6 to 9) sets the sky. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1b3350 0%, #2c4c68 48%, #8a7568 76%, #e39a4c 94%);
+  transition: opacity 700ms var(--ease);
+}
+
+.hero[data-hour='7']::before { opacity: 0.6; }
+.hero[data-hour='8']::before { opacity: 0.25; }
+.hero[data-hour='9']::before { opacity: 0; }
+
+.scene {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 1000px);
+  max-width: none;
+}
+
+/* The road continues past the drawing on very wide screens */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  background: #0a101c;
+}
+
+.far { fill: #223650; }
+.tower-back { fill: #1a2a42; }
+.tower { fill: #121d30; }
+.tower-edge, .tank { fill: #0d1524; }
+.shaft { fill: #0c1422; }
+.ground, .tree { fill: #0a101c; }
+.desk { fill: #22314a; }
+.desk-roof { fill: var(--amber); }
+.desk-light { fill: #ffe3ad; }
+.desk-box { fill: #a8713a; }
+.flat-label { fill: var(--night-text); font: 600 15px var(--font); }
+
+.window { fill: #21314b; transition: fill 700ms var(--ease); }
+.window.is-lit { fill: #c79a58; }
+.window.is-lit.is-cool { fill: #8fa9bd; }
+.window.is-home { fill: #21314b; stroke: var(--amber); stroke-width: 2; }
+.window.is-home.is-delivered { fill: var(--amber); }
+.balcony { stroke: #3a4b67; stroke-width: 1.5; }
+.parcel { fill: var(--amber); }
+
 /* Phone preview with a working slot picker */
 .phone {
   position: relative;
@@ -278,7 +327,11 @@
 @media (max-width: 1180px) {
   .hero-inner { display: block; min-height: 0; }
   .hero-copy { max-width: 600px; padding-block: 56px 40px; }
-  .stage { justify-content: center; }
+
+  /* The top of the tower shows above the phone, centred on the screen */
+  .stage { position: relative; justify-content: center; margin-inline: -24px; padding-top: 276px; }
+  .scene { top: -90px; bottom: auto; left: calc(50% - 1085px); }
+  .stage::before { top: 630px; height: auto; }
   .perks { grid-template-columns: 1fr 1fr; }
   .societies-grid { gap: 56px 48px; }
 }

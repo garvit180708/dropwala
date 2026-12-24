@@ -13,12 +13,14 @@
   function update() {
     confirmButton.textContent = `Confirm ${selectedSlot().value}`;
     status.textContent = '';
+    Scene.setHour(Number(selectedSlot().dataset.hour));
   }
 
   picker.addEventListener('change', update);
 
   confirmButton.addEventListener('click', () => {
     status.textContent = `Drop booked for ${selectedSlot().value}`;
+    Scene.deliver();
   });
 
   update();
