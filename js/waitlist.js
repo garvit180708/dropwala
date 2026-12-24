@@ -1,199 +1,134 @@
+/* waitlist.js: checks the waitlist form and sends it */
+
 /**
- * Backend integration config for the Waitlist Form.
- * Switch `provider` from "demo" to "formspree" or "google-sheets" once ready.
+ * Where the form sends its data.
+ *   'demo'          saves in this browser only, nothing is sent
+ *   'formspree'     emails you each entry (https://formspree.io)
+ *   'google-sheets' adds a row through a Google Apps Script web app
  */
 const WAITLIST_CONFIG = {
-  // Options: "demo" | "formspree" | "google-sheets"
   provider: 'demo',
-
-  // 1) Formspree: create a free form at https://formspree.io and paste endpoint
   formspreeUrl: 'https://formspree.io/f/YOUR_FORMSPREE_ID',
-
-  // 2) Google Sheets: deploy a Google Apps Script Web App and paste its /exec URL
   googleSheetsUrl: 'https://script.google.com/macros/s/YOUR_APPS_SCRIPT_ID/exec',
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-  initWaitlistForm();
-  initSocietyLinks();
-});
-
-/* Society buttons pre-select the committee role in the form */
-function initSocietyLinks() {
-  document.querySelectorAll('[data-role]').forEach((link) => {
-    link.addEventListener('click', () => {
-      document.getElementById('role').value = link.dataset.role;
-    });
-  });
-}
-
-/* Waitlist Form Validation & Submission */
-function initWaitlistForm() {
+(function () {
+  const STORAGE_KEY = 'dropwala.waitlist';
   const form = document.getElementById('waitlist-form');
-  const successBox = document.getElementById('waitlist-success');
-  const successHeading = document.getElementById('success-heading');
-  const successMsg = document.getElementById('success-message');
-  const resetBtn = document.getElementById('reset-form-btn');
-  const submitBtn = document.getElementById('submit-btn');
-  const errorBanner = document.getElementById('form-error-banner');
+  const success = document.getElementById('waitlist-success');
+  const submitButton = document.getElementById('submit-btn');
+  const banner = document.getElementById('form-error-banner');
 
-  if (!form || !successBox) return;
+  // "+91 98765-43210", "098765 43210" and "9876543210" all become "9876543210"
+  function cleanPhone(value) {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+    return digits;
+  }
 
-  const fields = {
-    name: {
-      input: document.getElementById('name'),
-      error: document.getElementById('name-error'),
-      validate: (v) => (v.trim().length >= 2 ? '' : 'Please enter your full name.'),
-    },
-    phone: {
-      input: document.getElementById('phone'),
-      error: document.getElementById('phone-error'),
-      validate: (v) => {
-        const digits = v.replace(/[\s\-()]/g, '').replace(/^\+?91/, '');
-        return /^[6-9]\d{9}$/.test(digits)
-          ? ''
-          : 'Enter a valid 10-digit Indian mobile number.';
-      },
-    },
-    society: {
-      input: document.getElementById('society'),
-      error: document.getElementById('society-error'),
-      validate: (v) => (v.trim().length >= 2 ? '' : 'Please enter your society or apartment name.'),
-    },
-    city: {
-      input: document.getElementById('city'),
-      error: document.getElementById('city-error'),
-      validate: (v) => (v.trim().length >= 2 ? '' : 'Please enter your city.'),
-    },
-    role: {
-      input: document.getElementById('role'),
-      error: document.getElementById('role-error'),
-      validate: (v) => (v ? '' : 'Please select your role.'),
-    },
+  // One rule per field. Each returns an error message, or '' when the value is fine.
+  const rules = {
+    name: (value) => (value.length >= 2 ? '' : 'Enter your full name'),
+    phone: (value) =>
+      /^[6-9]\d{9}$/.test(cleanPhone(value)) ? '' : 'Enter a 10-digit Indian mobile number',
+    society: (value) => (value.length >= 2 ? '' : 'Enter your society or apartment name'),
+    city: (value) => (value.length >= 2 ? '' : 'Enter your city'),
+    role: (value) => (value ? '' : 'Choose your role'),
   };
 
-  const setFieldError = (key, message) => {
-    const { input, error } = fields[key];
-    if (!input || !error) return;
-    if (message) {
-      error.textContent = message;
-      input.setAttribute('aria-invalid', 'true');
-    } else {
-      error.textContent = '';
-      input.removeAttribute('aria-invalid');
-    }
-  };
+  function checkField(name) {
+    const input = form.elements[name];
+    const message = rules[name](input.value.trim());
+    document.getElementById(`${name}-error`).textContent = message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    return !message;
+  }
 
-  Object.keys(fields).forEach((key) => {
-    const { input, validate } = fields[key];
-    if (!input) return;
-    input.addEventListener('input', () => {
-      if (input.getAttribute('aria-invalid') === 'true') {
-        setFieldError(key, validate(input.value));
-      }
-    });
-  });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (errorBanner) errorBanner.hidden = true;
-
-    let firstInvalidInput = null;
-    let isValid = true;
-
-    Object.keys(fields).forEach((key) => {
-      const { input, validate } = fields[key];
-      const msg = validate(input ? input.value : '');
-      setFieldError(key, msg);
-      if (msg && isValid) {
-        isValid = false;
-        firstInvalidInput = input;
-      }
-    });
-
-    if (!isValid) {
-      if (firstInvalidInput) firstInvalidInput.focus();
+  async function send(entry) {
+    if (WAITLIST_CONFIG.provider === 'formspree') {
+      const response = await fetch(WAITLIST_CONFIG.formspreeUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(entry),
+      });
+      if (!response.ok) throw new Error('Formspree refused the entry');
       return;
     }
 
-    const payload = {
-      name: fields.name.input.value.trim(),
-      phone: fields.phone.input.value.trim(),
-      society: fields.society.input.value.trim(),
-      city: fields.city.input.value.trim(),
-      role: fields.role.input.value,
-      submittedAt: new Date().toISOString(),
-    };
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting...';
+    if (WAITLIST_CONFIG.provider === 'google-sheets') {
+      const body = new FormData();
+      Object.entries(entry).forEach(([key, value]) => body.append(key, value));
+      // With no-cors the browser hides the reply, so only network failures are caught
+      await fetch(WAITLIST_CONFIG.googleSheetsUrl, { method: 'POST', mode: 'no-cors', body });
+      return;
     }
 
-    try {
-      await submitWaitlistPayload(payload);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    saved.push(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  }
 
-      form.hidden = true;
-      successBox.hidden = false;
-      if (successHeading) {
-        successHeading.textContent = `You're on the list, ${payload.name}!`;
-      }
-      if (successMsg) {
-        successMsg.textContent = `We've noted ${payload.society} (${payload.city}). Our team will reach out on WhatsApp (${payload.phone}) when Dropwala opens near you.`;
-      }
-    } catch (err) {
-      if (errorBanner) {
-        errorBanner.textContent =
-          'Something went wrong while saving your details. Please try again in a moment.';
-        errorBanner.hidden = false;
-      }
+  function showSuccess(entry) {
+    // textContent (not innerHTML) keeps anything typed in the form as plain text
+    document.getElementById('success-heading').textContent = `You're on the list, ${entry.name}`;
+    document.getElementById('success-message').textContent =
+      WAITLIST_CONFIG.provider === 'demo'
+        ? `This is a demo, so ${entry.society} was saved in this browser only and nobody will contact you.`
+        : `We've noted ${entry.society}, ${entry.city}. We'll message ${entry.phone} on WhatsApp when Dropwala opens near you.`;
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  }
+
+  // Once a field shows an error, re-check it on every keystroke
+  form.addEventListener('input', (event) => {
+    if (event.target.getAttribute('aria-invalid') === 'true') checkField(event.target.name);
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault(); // stop the browser from reloading the page
+    banner.hidden = true;
+
+    const invalid = Object.keys(rules).filter((name) => !checkField(name));
+    if (invalid.length) {
+      form.elements[invalid[0]].focus();
+      return;
+    }
+
+    const entry = { submittedAt: new Date().toISOString() };
+    Object.keys(rules).forEach((name) => {
+      entry[name] = form.elements[name].value.trim();
+    });
+    entry.phone = cleanPhone(entry.phone);
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending';
+    try {
+      await send(entry);
+      showSuccess(entry);
+    } catch (error) {
+      console.error(error);
+      banner.textContent = "Your details weren't saved. Check your connection and try again.";
+      banner.hidden = false;
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Join the waitlist';
-      }
+      submitButton.disabled = false;
+      submitButton.textContent = 'Join the waitlist';
     }
   });
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      form.reset();
-      Object.keys(fields).forEach((key) => setFieldError(key, ''));
-      successBox.hidden = true;
-      form.hidden = false;
-      fields.name.input?.focus();
+  document.getElementById('reset-form-btn').addEventListener('click', () => {
+    form.reset();
+    success.hidden = true;
+    form.hidden = false;
+    form.elements.name.focus();
+  });
+
+  // Buttons elsewhere on the page can pre-select a role
+  document.querySelectorAll('[data-role]').forEach((link) => {
+    link.addEventListener('click', () => {
+      form.elements.role.value = link.dataset.role;
     });
-  }
-}
-
-async function submitWaitlistPayload(payload) {
-  if (WAITLIST_CONFIG.provider === 'formspree') {
-    const res = await fetch(WAITLIST_CONFIG.formspreeUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error('Formspree submission failed');
-    return res.json();
-  }
-
-  if (WAITLIST_CONFIG.provider === 'google-sheets') {
-    // Google Apps Script Web App accepts FormData without triggering CORS preflight issues
-    const body = new FormData();
-    Object.entries(payload).forEach(([k, v]) => body.append(k, v));
-
-    await fetch(WAITLIST_CONFIG.googleSheetsUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      body,
-    });
-    return { ok: true };
-  }
-
-  // Demo mode: simulate a fast network round-trip
-  await new Promise((resolve) => setTimeout(resolve, 450));
-  return { ok: true, mode: 'demo' };
-}
+  });
+})();
