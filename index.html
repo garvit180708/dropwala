@@ -60,7 +60,7 @@
 
   <main id="main">
     <!-- 1. Hero -->
-    <section class="hero">
+    <section class="hero" id="hero" data-hour="6">
       <div class="container hero-inner">
         <div class="hero-copy">
           <h1>Your parcel arrives when you are home</h1>
@@ -75,6 +75,33 @@
         </div>
 
         <div class="stage">
+          <!-- The society at dusk. js/scene.js adds the windows and moves the parcel. -->
+          <svg class="scene" id="scene" viewBox="0 0 2000 760" width="2000" height="760" aria-hidden="true">
+            <!-- Distant skyline -->
+            <path class="far" d="M0 720V640h90v-40h110v60h70v-96h84v70h96v-34h120v56h70v-90h92v50h80v-30h108v70h80v64ZM1240 720V560h60v160Z" />
+
+            <!-- Neighbouring tower -->
+            <path class="tower-back" d="M1296 720V236h60v-34h70v34h270v484Z" />
+            <g id="windows-back"></g>
+
+            <!-- Tower B with its lift shaft and rooftop water tanks -->
+            <path class="tank" d="M968 112h52v36h-52zM1030 120h40v28h-40zM1168 104h44v44h-44zM974 106h40v6h-40zM1174 98h32v6h-32z" />
+            <path class="tower" d="M930 720V148h310v572Z" />
+            <path class="tower-edge" d="M922 140h326v10H922z" />
+            <path class="shaft" d="M1070 150h30v570h-30z" />
+            <g id="windows"></g>
+            <text class="flat-label" x="1127" y="342" text-anchor="middle">804</text>
+
+            <!-- Trees, ground and the Dropwala desk -->
+            <path class="tree" d="M742 720c2-40 0-70-6-102 5 0 8 1 9 3 7 34 8 62 7 99zM738 622c-20-16-40-14-56 2 20-6 36-6 56-2zm0 0c-8-24-26-32-46-28 20 6 32 14 46 28zm2 0c4-24 20-36 42-34-18 8-30 18-42 34zm0 0c20-12 40-8 52 10-18-8-32-10-52-10zm-2 2c-14 6-24 20-24 36 8-14 14-24 24-36zm4 0c14 8 22 22 20 38-6-14-10-26-20-38z" />
+            <path class="ground" d="M0 720h2000v40H0z" />
+            <path class="desk" d="M842 660h88v60h-88z" />
+            <path class="desk-roof" d="M836 652h98v10h-98z" />
+            <path class="desk-light" d="M850 672h72v28h-72z" />
+            <path class="desk-box" d="M856 686h14v14h-14zM873 690h12v10h-12zM902 682h16v18h-16z" />
+            <rect class="parcel" id="parcel" x="884" y="686" width="14" height="14" rx="2" />
+          </svg>
+
           <div class="phone" role="group" aria-label="App preview: choose a delivery slot">
             <div class="phone-screen">
               <div class="phone-top"><span>Tower B, flat 804</span><span>Today</span></div>
@@ -348,6 +375,7 @@
   </footer>
 
   <script src="js/site.js" defer></script>
+  <script src="js/scene.js" defer></script>
   <script src="js/hero.js" defer></script>
   <script src="js/waitlist.js" defer></script>
 </body>
