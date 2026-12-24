@@ -2,6 +2,8 @@
 
 *Parcels, on your time.* A website for a parcel-receiving service in Indian residential societies, built with plain HTML, CSS and JavaScript. No framework, no build step.
 
+**This is a student project, not a real service.** The prices, society and parcels are examples.
+
 ![The dropwala share image: an apartment tower at dusk with flat 804 lit up](og-preview.png)
 
 ## Run it
@@ -35,7 +37,7 @@ New to the code? Read [docs/GUIDE.md](docs/GUIDE.md), which explains how each pa
 
 ## Connect the waitlist form
 
-The form starts in demo mode: entries are saved in the visitor's own browser and **not sent to you**. Before going live, edit `WAITLIST_CONFIG` at the top of `js/waitlist.js`:
+The form starts in demo mode: entries are saved in the visitor's own browser and **not sent to you**. The page also tells visitors this, so to collect real entries, update the demo wording in the waitlist section of `index.html` and edit `WAITLIST_CONFIG` at the top of `js/waitlist.js`:
 
 - **Formspree:** set `provider: 'formspree'` and paste your endpoint in `formspreeUrl`.
 - **Google Sheets:** deploy an Apps Script web app whose `doPost(e)` appends `e.parameter.name`, `phone`, `society`, `city`, `role` and `submittedAt`. Set `provider: 'google-sheets'` and paste its `/exec` URL in `googleSheetsUrl`.
