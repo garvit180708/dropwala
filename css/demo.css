@@ -1,0 +1,134 @@
+/* ==========================================================================
+   demo.css: the resident app demo (demo.html)
+   ========================================================================== */
+
+.app { min-height: calc(100svh - var(--header-height)); padding-block: 48px 80px; }
+
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.app-head h1 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.02em; }
+.app-head p { margin-top: 8px; color: var(--day-soft); }
+.app-tools { display: flex; gap: 12px; }
+.app-message { min-height: 27px; margin-block: 16px; color: var(--good); font-weight: 500; }
+
+.app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel { padding: 24px; border-radius: var(--radius-card); background: var(--day-raised); }
+.panel + .panel { margin-top: 24px; }
+.panel h2 { font-size: 23px; }
+.panel h2 span { color: var(--day-soft); font-weight: 400; }
+.panel--night { background: var(--night); color: var(--night-text); }
+
+.empty { margin-top: 12px; color: var(--day-soft); }
+.panel--night .empty { color: var(--night-soft); }
+
+/* Parcel rows */
+.parcel-list { margin-top: 12px; }
+.parcel-list li + li { border-top: 1px solid var(--day-line); }
+
+.parcel-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 16px;
+  align-items: center;
+  padding-block: 14px;
+}
+
+label.parcel-row { cursor: pointer; }
+.parcel-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--night); }
+.parcel-row b { display: block; font-weight: 600; }
+.parcel-row span span { color: var(--day-soft); font-size: 16px; }
+.parcel-row time { color: var(--day-soft); font-size: 16px; text-align: right; }
+.parcel-list--plain .parcel-row { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* Slots */
+.slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 16px; }
+
+.slot-choice span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: 16px;
+  border: 1px solid var(--day-line);
+  border-radius: var(--radius-control);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.slot-choice span:hover { border-color: #7c899c; }
+.slot-choice input:checked + span { border-color: var(--night); background: var(--night); color: var(--night-text); }
+.slot-choice input:focus-visible + span { outline: 2px solid var(--amber-ink); outline-offset: 2px; }
+#book-button { width: 100%; }
+
+/* Booked drops */
+.drop { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--night-line); }
+.drop h3 { font-size: 19px; }
+.drop > p { margin-top: 4px; color: var(--night-soft); }
+
+/* Each OTP digit sits in a lit window */
+.otp { display: flex; gap: 8px; margin-block: 16px 8px; }
+
+.otp span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--night);
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.drop form { margin-top: 16px; }
+.drop label { display: block; margin-bottom: 8px; color: var(--night-soft); font-size: 16px; }
+.drop-entry { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.drop-entry input {
+  flex: 1 1 96px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #7c899c;
+  border-radius: var(--radius-control);
+  background: var(--night-raised);
+  color: var(--night-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.drop-error { margin-top: 8px; color: #ff9d92; }
+.drop-error:empty { display: none; }
+
+.link-button {
+  margin-top: 12px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--night-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .app { padding-top: 32px; }
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .panel { padding: 20px 16px; }
+  .slot-grid { grid-template-columns: 1fr; }
+}
